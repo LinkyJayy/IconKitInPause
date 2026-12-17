@@ -1,0 +1,30 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"id": "linkyjayy.icon_kit_in_pause",
+	"name": "Icon Kit In Pause",
+	"version": "v1.0.0",
+	"developer": "LinkyJayy",
+	"description": "Pull the icon rope in the pause menu to change your icons mid-level. Changes apply instantly.",
+	"tags": ["customization", "interface", "gameplay"],
+	"dependencies": {},
+	"settings": {
+		"apply-colors": {
+			"type": "bool",
+			"name": "Apply Colors Instantly",
+			"description": "Also apply colors and glow changes to the player when you return to the level.",
+			"default": true
+		},
+		"apply-trail": {
+			"type": "bool",
+			"name": "Apply Trail Instantly",
+			"description": "Also rebuild the player's trail with your newly selected trail.",
+			"default": true
+		}
+	}
+}
