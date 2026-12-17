@@ -33,6 +33,9 @@ class $modify(IKIPPlayerObject, PlayerObject) {
         if (ikip::shouldOverride(this)) id = GameManager::get()->getPlayerDart();
         PlayerObject::updatePlayerDartFrame(id);
     }
+#ifndef GEODE_IS_WINDOWS
+    // Inlined on Windows, so they can't be hooked there; the mode toggle
+    // hooks below still re-apply the robot and spider icons on every switch.
     void updatePlayerRobotFrame(int id) {
         if (ikip::shouldOverride(this)) id = GameManager::get()->getPlayerRobot();
         PlayerObject::updatePlayerRobotFrame(id);
@@ -41,6 +44,7 @@ class $modify(IKIPPlayerObject, PlayerObject) {
         if (ikip::shouldOverride(this)) id = GameManager::get()->getPlayerSpider();
         PlayerObject::updatePlayerSpiderFrame(id);
     }
+#endif
     void updatePlayerSwingFrame(int id) {
         if (ikip::shouldOverride(this)) id = GameManager::get()->getPlayerSwing();
         PlayerObject::updatePlayerSwingFrame(id);
