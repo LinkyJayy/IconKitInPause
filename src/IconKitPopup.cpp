@@ -73,7 +73,7 @@ namespace {
         }
     }
 
-    int getColor(IconKitPopup::ColorSlot slot) {
+    int getSlotColor(IconKitPopup::ColorSlot slot) {
         auto gm = GameManager::get();
         switch (slot) {
             case IconKitPopup::ColorSlot::Primary: return gm->getPlayerColor();
@@ -82,12 +82,12 @@ namespace {
         }
     }
 
-    void setColor(IconKitPopup::ColorSlot slot, int id) {
+    void setSlotColor(IconKitPopup::ColorSlot slot, int id) {
         auto gm = GameManager::get();
         switch (slot) {
             case IconKitPopup::ColorSlot::Primary: gm->setPlayerColor(id); break;
             case IconKitPopup::ColorSlot::Secondary: gm->setPlayerColor2(id); break;
-            default: gm->setPlayerGlowColor(id); break;
+            default: gm->m_playerGlowColor = id; break;
         }
     }
 
@@ -195,7 +195,7 @@ bool IconKitPopup::initPopup(std::function<void()> openFullKit) {
         m_pages[i] = std::max(0, getSelected(static_cast<Tab>(i)) - 1) / (ICON_COLS * ICON_ROWS);
     }
     for (int i = 0; i < 3; i++) {
-        m_colorPages[i] = getColor(static_cast<ColorSlot>(i)) / (COLOR_COLS * COLOR_ROWS);
+        m_colorPages[i] = getSlotColor(static_cast<ColorSlot>(i)) / (COLOR_COLS * COLOR_ROWS);
     }
 
     this->setKeypadEnabled(true);
@@ -394,7 +394,7 @@ void IconKitPopup::buildColorGrid() {
     }
 
     auto unlockType = m_colorSlot == ColorSlot::Primary ? UnlockType::Col1 : UnlockType::Col2;
-    int selected = getColor(m_colorSlot);
+    int selected = getSlotColor(m_colorSlot);
     int perPage = COLOR_COLS * COLOR_ROWS;
     int first = currentPage() * perPage;
 
@@ -470,7 +470,7 @@ void IconKitPopup::onColor(CCObject* sender) {
         Notification::create("You haven't unlocked this color yet!", NotificationIcon::Error)->show();
         return;
     }
-    setColor(m_colorSlot, id);
+    setSlotColor(m_colorSlot, id);
     ikip::refreshAllPlayers();
     this->queueRebuild();
 }
