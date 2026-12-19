@@ -14,6 +14,12 @@
 	"tags": ["customization", "interface", "gameplay"],
 	"dependencies": {},
 	"settings": {
+		"use-custom-menu": {
+			"type": "bool",
+			"name": "Use Icon Kit In Pause Menu",
+			"description": "The icon rope opens this mod's own icon menu on top of the pause menu. Turn off to open the game's icon kit instead. The game's icon kit is always reachable from the Full Kit button.",
+			"default": true
+		},
 		"apply-colors": {
 			"type": "bool",
 			"name": "Apply Colors Instantly",

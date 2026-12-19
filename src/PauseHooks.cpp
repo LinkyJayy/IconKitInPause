@@ -1,4 +1,5 @@
 #include "IconRefresh.hpp"
+#include "IconKitPopup.hpp"
 #include <Geode/modify/PauseLayer.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
 
@@ -139,7 +140,7 @@ class $modify(IKIPPauseLayer, PauseLayer) {
         btn->setPosition(fields->m_ropeRestPos);
         btn->runAction(CCSequence::create(
             CCEaseOut::create(CCMoveBy::create(0.12f, ccp(0.f, -18.f)), 2.f),
-            CCCallFunc::create(this, callfunc_selector(IKIPPauseLayer::openIconKit)),
+            CCCallFunc::create(this, callfunc_selector(IKIPPauseLayer::openMenu)),
             CCEaseBounceOut::create(CCMoveTo::create(0.4f, fields->m_ropeRestPos)),
             CCCallFunc::create(this, callfunc_selector(IKIPPauseLayer::ropeDone)),
             nullptr
@@ -148,6 +149,17 @@ class $modify(IKIPPauseLayer, PauseLayer) {
 
     void ropeDone() {
         m_fields->m_pulling = false;
+    }
+
+    void openMenu() {
+        if (!Mod::get()->getSettingValue<bool>("use-custom-menu")) {
+            this->openIconKit();
+            return;
+        }
+        auto self = this;
+        if (auto popup = IconKitPopup::create([self] { self->openIconKit(); })) {
+            popup->show();
+        }
     }
 
     void openIconKit() {
